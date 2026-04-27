@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAP Studio | 360° Creative Intelligence Hub</title>
+    <!-- Primary Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --surface: #0a0a0a;
+            --accent: #ffffff;
+            --text-main: #e0e0e0;
+            --text-dim: #888;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor implementation */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Custom Cursor --- */
+        #cursor {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+        #cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-family: 'Syncopate', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .outline-text {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+            color: transparent;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section {
+            padding: 160px 0;
+            position: relative;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            font-family: 'Syncopate';
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hero-sub {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5em;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+        }
+
+        .hero-bg-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 25vw;
+            opacity: 0.03;
+            white-space: nowrap;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- Manifesto Section --- */
+        #manifesto {
+            background: var(--surface);
+        }
+
+        .manifesto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .manifesto-text {
+            font-size: 2.2rem;
+            font-weight: 300;
+            line-height: 1.3;
+        }
+
+        .manifesto-text span {
+            color: var(--text-dim);
+        }
+
+        /* --- Services Grid --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .service-card {
+            background: var(--bg);
+            padding: 60px 40px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            background: #111;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .service-num {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 0.8rem;
+            opacity: 0.3;
+            font-family: 'Syncopate';
+        }
+
+        /* --- 360 Concept (The World) --- */
+        #bridge360 {
+            text-align: center;
+            background: radial-gradient(circle at center, #111 0%, #050505 100%);
+        }
+
+        .world-phrase {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            max-width: 900px;
+            margin: 0 auto;
+            font-weight: 700;
+        }
+
+        /* --- CTA Section --- */
+        #cta {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            color: #000;
+        }
+
+        .cta-heading {
+            font-size: clamp(2rem, 8vw, 6rem);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .email-link {
+            font-family: 'Syncopate';
+            font-size: clamp(1rem, 3vw, 2.5rem);
+            text-decoration: none;
+            color: #000;
+            border-bottom: 4px solid #000;
+            padding-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .email-link:hover {
+            opacity: 0.6;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 968px) {
+            .manifesto-grid { grid-template-columns: 1fr; gap: 40px; }
+            section { padding: 80px 0; }
+            .container { padding: 0 20px; }
+            nav { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor Elements -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">CAP STUDIO</div>
+        <div style="font-size: 0.7rem; letter-spacing: 2px;">MIAMI / WORLDWIDE</div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section id="hero">
+        <div class="hero-bg-text">INTELLIGENCE</div>
+        <div class="container">
+            <p class="hero-sub reveal">A 360° Creative Intelligence Hub</p>
+            <h1 class="hero-title reveal">WE BUILD<br><span class="outline-text">WORLDS</span></h1>
+            <p class="reveal" style="max-width: 500px; margin: 0 auto; color: var(--text-dim);">
+                Multidisciplinary international agency developing cross-cultural strategies for visionary creators.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 2: Manifesto (Visual Storytelling) -->
+    <section id="manifesto">
+        <div class="container">
+            <div class="manifesto-grid">
+                <div class="reveal">
+                    <h2 style="font-size: 0.8rem; margin-bottom: 20px; color: var(--text-dim);">The Philosophy</h2>
+                    <p class="manifesto-text">
+                        Find your world. <span>Speak to your world.</span> Make products to fill that world. <span>Virtually communicate to that world.</span> Allow people to buy into the world you've built.
+                    </p>
+                </div>
+                <div class="reveal" style="padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.1);">
+                    <p style="font-size: 1.1rem; font-weight: 300;">
+                        Operating as a creative intelligence hub, we employ a free-form methodology that delivers tailor-made support and strategic direction. Our network provides an influential platform for brand architecture and aesthetic evolution.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Capabilities (Grid) -->
+    <section id="capabilities">
+        <div class="container">
+            <h2 class="reveal" style="margin-bottom: 60px;">Core Intelligence</h2>
+            <div class="services-grid">
+                <!-- Atelier -->
+                <div class="service-card reveal">
+                    <span class="service-num">01</span>
+                    <h3>Atelier</h3>
+                    <p>Bespoke creative workshop combining traditional craftsmanship with cutting-edge innovation.</p>
+                </div>
+                <!-- Brand Maturation -->
+                <div class="service-card reveal">
+                    <span class="service-num">02</span>
+                    <h3>Brand Maturation</h3>
+                    <p>Strategic evolution of brand identity and positioning to achieve market dominance.</p>
+                </div>
+                <!-- Development -->
+                <div class="service-card reveal">
+                    <span class="service-num">03</span>
+                    <h3>Development</h3>
+                    <p>Full-spectrum product and concept development from ideation to market launch.</p>
+                </div>
+                <!-- Production -->
+                <div class="service-card reveal">
+                    <span class="service-num">04</span>
+                    <h3>Production</h3>
+                    <p>Optimized production workflows that maximize efficiency and creative output.</p>
+                </div>
+                <!-- Strategy -->
+                <div class="service-card reveal">
+                    <span class="service-num">05</span>
+                    <h3>Advanced Strategy</h3>
+                    <p>Data-driven strategic planning with predictive market intelligence.</p>
+                </div>
+                <!-- Bridge360 -->
+                <div class="service-card reveal">
+                    <span class="service-num">06</span>
+                    <h3>Bridge360</h3>
+                    <p>Holistic 360-degree brand connectivity across all touchpoints and channels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: The 360 Impact -->
+    <section id="bridge360">
+        <div class="container">
+            <div class="reveal">
+                <h2 style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 40px;">The Methodology</h2>
+                <p class="world-phrase">
+                    "WE PROVIDE AN INFLUENTIAL PLATFORM FOR PERSONAL BRAND ARCHITECTURE AND THE ELEVATION OF VISIONARY PROJECTS."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: The Ultimate CTA -->
+    <section id="cta">
+        <div class="container">
+            <h2 class="cta-heading reveal">READY TO<br>EVOLVE?</h2>
+            <div class="reveal" style="text-align: center;">
+                <p style="margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px;">Direct Access Only</p>
+                <a href="mailto:hello@capstudio.com" class="email-link">STUDIO@CAPSTUDIO.MIAMI</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div>&copy; 2024 CAP STUDIO</div>
+        <div>EST. MIAMI - GLOBAL OPERATIONS</div>
+        <div>INSTAGRAM / TWITTER / LINKEDIN</div>
+    </footer>
+
+    <!-- Interaction Script -->
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX - 15 + 'px';
+                follower.style.top = e.clientY - 15 + 'px';
+            }, 50);
+        });
+
+        // Hover effect for links
+        const links = document.querySelectorAll('a, .service-card');
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                follower.style.transform = 'scale(2)';
+                follower.style.background = 'rgba(255,255,255,0.1)';
+            });
+            link.addEventListener('mouseleave', () => {
+                follower.style.transform = 'scale(1)';
+                follower.style.background = 'transparent';
+            });
+        });
+
+        // Reveal on Scroll Logic
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.85) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Parallax Effect for Background Text
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const bgText = document.querySelector('.hero-bg-text');
+            bgText.style.transform = `translate(-50%, calc(-50% + ${scrolled * 0.5}px))`;
+        });
+    </script>
+</body>
+</html>
